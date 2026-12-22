@@ -1,0 +1,51 @@
+managed implementation in class ZBP_R_CS01_STATISTIC000 unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_CS01_STATISTIC001 alias statistic
+persistent table ZCS01_STATISTIC
+extensible
+draft table ZCS01_STTST001_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   DataInterface,
+   ClassName;
+
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( readonly : update )
+   DataInterface,
+   ClassName;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZCS01_STATISTIC corresponding extensible
+  {
+    DataInterface = DATA_INTERFACE;
+    ClassName = CLASS_NAME;
+    Active = ACTIVE;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}

@@ -1,0 +1,27 @@
+projection implementation in class ZBP_C_CS01_CUSTOMERS unique;
+strict ( 2 );
+extensible;
+use draft;
+use side effects;
+define behavior for ZC_CS01_CUSTOMERS alias customer
+extensible
+use etag
+{
+  field ( readonly )
+    SalesVolume,
+    SalesVolumeTarget;
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use action checkEmail;
+  use action showStatistic;
+  use action CancelOrders;
+
+}

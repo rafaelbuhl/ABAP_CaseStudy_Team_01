@@ -1,0 +1,223 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'Customerid'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'Customerid'
+annotate view ZC_RS01_CUSTOMERS_T300 with
+{
+  @UI.facet: [
+    {
+      id: 'GeneralInfo',
+      label: 'Allgemeine Informationen',
+      purpose: #STANDARD,
+      position: 10,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'GeneralFG'
+    },
+    {
+      id: 'AddressInfo',
+      label: 'Adresse',
+      purpose: #STANDARD,
+      position: 20,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'AddressFG'
+    },
+    {
+      id: 'SalesInfo',
+      label: 'Umsatz & Währung',
+      purpose: #STANDARD,
+      position: 30,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'SalesFG'
+    },
+    {
+      id: 'ContactInfo',
+      label: 'Kontakt & Web',
+      purpose: #STANDARD,
+      position: 40,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'ContactFG'
+    },
+    {
+      id: 'AdminInfo',
+      label: 'Verwaltung',
+      purpose: #STANDARD,
+      position: 50,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'AdminFG'
+    },
+    {
+      id: 'Items',
+      label: 'Elemente',
+      purpose: #STANDARD,
+      position: 60,
+      type: #LINEITEM_REFERENCE,
+      targetElement: '_Orders'
+    }
+  ]
+
+  // =========================================================
+  // 1. Allgemeine Informationen
+  // =========================================================
+  @UI.fieldGroup: [{ qualifier: 'GeneralFG', position: 10 }]
+  @UI.lineItem: [
+    { position: 10 },
+    { type: #FOR_ACTION, dataAction: 'showStatistic', label: 'Show Statistic' },
+    { type: #FOR_ACTION, dataAction: 'CancelOrders', label: 'Bestellungen stornieren' }
+  ]
+  @UI.selectionField: [{ position: 10 }]
+  Customerid;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralFG', position: 20 }]
+  @UI.lineItem: [{ position: 20 }]
+  @UI.selectionField: [{ position: 20 }]
+  Salutation;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralFG', position: 30 }]
+  @UI.lineItem: [{ position: 40 }]
+  @UI.selectionField: [{ position: 40 }]
+  FirstName;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralFG', position: 40 }]
+  @UI.lineItem: [{ position: 30 }]
+  @UI.selectionField: [{ position: 30 }]
+  LastName;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralFG', position: 50 }]
+  @UI.lineItem: [{ position: 50 }]
+  @UI.selectionField: [{ position: 50 }]
+  Company;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralFG', position: 60 }]
+  @UI.lineItem: [{ position: 100 }]
+  @UI.selectionField: [{ position: 100 }]
+  AccLock;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralFG', position: 70 }]
+  @UI.lineItem: [{ position: 200 }]
+  @UI.selectionField: [{ position: 200 }]
+  Memo;
+
+  // =========================================================
+  // 2. Adresse
+  // =========================================================
+  @UI.fieldGroup: [{ qualifier: 'AddressFG', position: 10 }]
+  @UI.lineItem: [{ position: 60 }]
+  @UI.selectionField: [{ position: 60 }]
+  Street;
+
+  @UI.fieldGroup: [{ qualifier: 'AddressFG', position: 20 }]
+  @UI.lineItem: [{ position: 70 }]
+  @UI.selectionField: [{ position: 70 }]
+  Postcode;
+
+  @UI.fieldGroup: [{ qualifier: 'AddressFG', position: 30 }]
+  @UI.lineItem: [{ position: 80 }]
+  @UI.selectionField: [{ position: 80 }]
+  City;
+
+  @UI.fieldGroup: [{ qualifier: 'AddressFG', position: 40 }]
+  @UI.lineItem: [{ position: 90 }]
+  @UI.selectionField: [{ position: 90 }]
+  Country;
+
+  @UI.fieldGroup: [{ qualifier: 'AddressFG', position: 50 }]
+  @UI.lineItem: [{ position: 110 }]
+  @UI.selectionField: [{ position: 110 }]
+  LastDate;
+
+  // =========================================================
+  // 3. Umsatz & Währung
+  // =========================================================
+  @UI.fieldGroup: [{ qualifier: 'SalesFG', position: 10 }]
+  @UI.lineItem: [{ position: 120 }]
+  @UI.selectionField: [{ position: 120 }]
+  SalesVolume;
+
+  @UI.fieldGroup: [{ qualifier: 'SalesFG', position: 20 }]
+  @UI.lineItem: [{ position: 130 }]
+  @UI.selectionField: [{ position: 130 }]
+  SalesVolumeTarget;
+  
+  @UI.fieldGroup: [{ qualifier: 'SalesFG', position: 30, label: 'Zielwährung' }]
+  @UI.lineItem: [{ position: 190, label: 'Zielwährung' }]
+  @UI.selectionField: [{ position: 190 }]
+  CurrencyTarget;
+
+  @UI.fieldGroup: [{ qualifier: 'SalesFG', position: 40 }]
+  @UI.lineItem: [{ position: 140 }]
+  @UI.selectionField: [{ position: 140 }]
+  ChangeRateDate;
+  
+  @UI: {
+    lineItem:   [ { position: 95, label: 'Anzahl der Bestellungen' } ],
+    fieldGroup: [ { qualifier: 'SalesFG', position: 50, label: 'Anzahl der Bestellungen' } ]
+  }
+  OrderCount;
+
+  // =========================================================
+  // 4. Kontakt & Web
+  // =========================================================
+  @UI.fieldGroup: [{ qualifier: 'ContactFG', position: 10 }]
+  @UI.lineItem: [{ position: 160 }]
+  @UI.selectionField: [{ position: 160 }]
+  Phone;
+
+  @UI.fieldGroup: [{ qualifier: 'ContactFG', position: 20 }]
+  @UI.lineItem: [{ position: 150 }]
+  @UI.selectionField: [{ position: 150 }]
+  Fax;
+
+  @UI.fieldGroup: [{ qualifier: 'ContactFG', position: 30 }]
+  @UI.lineItem: [{ position: 170 }]
+  @UI.selectionField: [{ position: 170 }]
+  Email;
+
+  @UI.fieldGroup: [{ qualifier: 'ContactFG', position: 40, type: #WITH_URL, url: 'Url' }]
+  @UI.lineItem: [{ position: 180, type: #WITH_URL, url: 'Url' }]
+  @UI.selectionField: [{ position: 180 }]
+  Url;
+
+  @UI.fieldGroup: [{ qualifier: 'ContactFG', position: 50 }]
+  @UI.lineItem: [{ position: 260 }]
+  @UI.selectionField: [{ position: 260 }]
+  Language;
+  
+  @UI.fieldGroup: [{ qualifier: 'ContactFG', position: 60 }]
+  @UI.lineItem: [{ position: 270 }]
+  @UI.selectionField: [{ position: 270 }]
+  WebLogin;
+
+  @UI.fieldGroup: [{ qualifier: 'ContactFG', position: 70 }]
+  @UI.lineItem: [{ position: 280 }]
+  @UI.selectionField: [{ position: 280 }]
+  WebPw;
+
+  // =========================================================
+  // 5. Verwaltung
+  // =========================================================
+  @UI.fieldGroup: [{ qualifier: 'AdminFG', position: 10 }]
+  @UI.lineItem: [{ position: 210 }]
+  @UI.selectionField: [{ position: 210 }]
+  CreatedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminFG', position: 20 }]
+  @UI.lineItem: [{ position: 220 }]
+  @UI.selectionField: [{ position: 220 }]
+  CreatedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminFG', position: 30 }]
+  @UI.lineItem: [{ position: 230 }]
+  @UI.selectionField: [{ position: 230 }]
+  LocalLastChangedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminFG', position: 40 }]
+  @UI.lineItem: [{ position: 240 }]
+  @UI.selectionField: [{ position: 240 }]
+  LocalLastChangedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminFG', position: 50 }]
+  @UI.lineItem: [{ position: 250 }]
+  @UI.selectionField: [{ position: 250 }]
+  LastChangedAt;
+}

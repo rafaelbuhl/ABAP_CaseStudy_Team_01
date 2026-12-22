@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_CS01_IMG_UPLOAD'
+@MappingRole: true
+define role ZC_CS01_IMG_UPLOAD {
+  grant select on ZC_CS01_IMG_UPLOAD
+  where INHERITING CONDITIONS FROM ENTITY ZR_CS01_IMG_UPLOAD REPLACING { ROOT WITH _BaseEntity };
+}

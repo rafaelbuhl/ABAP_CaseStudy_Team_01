@@ -1,0 +1,104 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'LogID'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'MessageText'
+annotate view ZC_CS01_LOG with
+{
+  @UI.facet: [
+    {
+      id: 'GeneralInfo',
+      label: 'Allgemeine Informationen',
+      purpose: #STANDARD,
+      position: 10,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'GeneralFG'
+    },
+    {
+      id: 'ErrorInfo',
+      label: 'Fehlerdetails',
+      purpose: #STANDARD,
+      position: 20,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'ErrorFG'
+    },
+    {
+      id: 'AdminInfo',
+      label: 'Verwaltung',
+      purpose: #STANDARD,
+      position: 30,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'AdminFG'
+    }
+  ]
+
+  // =========================================================
+  // 1. Allgemeine Informationen
+  // =========================================================
+  @EndUserText.label: 'Protokoll-ID'
+  @UI.fieldGroup: [{ qualifier: 'GeneralFG', position: 10, label: 'LogID' }]
+  @UI.lineItem: [{ position: 10, label: 'LogID' }]
+  @UI.selectionField: [{ position: 10 }]
+  LogID;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralFG', position: 20 }]
+  @UI.lineItem: [{ position: 20 }]
+  @UI.selectionField: [{ position: 20 }]
+  Customerid;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralFG', position: 30 }]
+  @UI.lineItem: [{ position: 30 }]
+  @UI.selectionField: [{ position: 30 }]
+  Company;
+
+  // =========================================================
+  // 2. Fehlerdetails
+  // =========================================================
+  @UI.fieldGroup: [{ qualifier: 'ErrorFG', position: 10 }]
+  @UI.lineItem: [{ position: 40 }]
+  @UI.selectionField: [{ position: 40 }]
+  RowNumber;
+
+  @UI.fieldGroup: [{ qualifier: 'ErrorFG', position: 20 }]
+  @UI.lineItem: [{ position: 50 }]
+  @UI.selectionField: [{ position: 50 }]
+  FieldName;
+
+  @UI.fieldGroup: [{ qualifier: 'ErrorFG', position: 30 }]
+  @UI.lineItem: [{ position: 60 }]
+  @UI.selectionField: [{ position: 60 }]
+  FieldValue;
+
+  @UI.fieldGroup: [{ qualifier: 'ErrorFG', position: 40 }]
+  @UI.lineItem: [{ position: 70 }]
+  @UI.selectionField: [{ position: 70 }]
+  MessageText;
+
+  // =========================================================
+  // 3. Verwaltung (BO-Steuerfelder)
+  // =========================================================
+  @UI.fieldGroup: [{ qualifier: 'AdminFG', position: 10 }]
+  @UI.lineItem: [{ position: 80 }]
+  @UI.selectionField: [{ position: 80 }]
+  CreatedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminFG', position: 20 }]
+  @UI.lineItem: [{ position: 90 }]
+  @UI.selectionField: [{ position: 90 }]
+  CreatedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminFG', position: 30 }]
+  @UI.lineItem: [{ position: 100 }]
+  @UI.selectionField: [{ position: 100 }]
+  LocalLastChangedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminFG', position: 40 }]
+  @UI.lineItem: [{ position: 110 }]
+  @UI.selectionField: [{ position: 110 }]
+  LocalLastChangedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminFG', position: 50 }]
+  @UI.lineItem: [{ position: 120 }]
+  @UI.selectionField: [{ position: 120 }]
+  LastChangedAt;
+}

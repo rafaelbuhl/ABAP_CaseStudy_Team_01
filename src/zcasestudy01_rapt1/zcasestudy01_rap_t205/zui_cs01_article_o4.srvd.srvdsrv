@@ -1,0 +1,13 @@
+@EndUserText: {
+  label: 'Service-Definition für ZC_CS01_ARTICLE'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_CS01_ARTICLE'
+  }
+}
+define service ZUI_CS01_ARTICLE_O4
+  provider contracts odata_v4_ui {
+  expose ZC_CS01_ARTICLE  as Article;
+  expose ZC_CS01_ARTICLET as ArticleText;
+}

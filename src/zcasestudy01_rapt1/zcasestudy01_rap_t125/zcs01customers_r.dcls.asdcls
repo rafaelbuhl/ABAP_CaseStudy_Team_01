@@ -1,0 +1,11 @@
+@EndUserText.label: 'Zugriffskontrolle nach Postleitzahl'
+@MappingRole: true
+define role ZCS01CUSTOMERS_R {
+    grant select on ZCS01CUSTOMERS_R
+        where ( Postcode ) =
+            aspect pfcg_auth(
+                ZCS1PCODE,
+                ZC1PCODE,
+                ACTVT = '03'
+            );
+}

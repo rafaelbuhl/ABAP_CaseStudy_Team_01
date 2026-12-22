@@ -1,0 +1,15 @@
+@EndUserText: {
+  label: 'Service-Definition für ZC_RS01_CUSTOMERS_T300'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_RS01_CUSTOMERS_T300'
+  }
+}
+define service ZUI_ZRS01_CUSTOMERS_T300_O4
+  provider contracts odata_v4_ui {
+  expose ZC_RS01_CUSTOMERS_T300;
+  expose ZC_CS01_CUSTORDERS_T300;
+  expose ZC_CS01_ORDERITEMS_T300;
+  expose ZI_CS01_PRODUCT_IMG_T300 as ProductImages;
+}

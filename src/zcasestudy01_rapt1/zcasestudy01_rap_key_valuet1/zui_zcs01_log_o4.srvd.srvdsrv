@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service-Definition für ZC_CS01_LOG'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_CS01_LOG'
+  }
+}
+define service ZUI_ZCS01_LOG_O4 provider contracts odata_v4_ui {
+  expose ZC_CS01_LOG as log;
+}

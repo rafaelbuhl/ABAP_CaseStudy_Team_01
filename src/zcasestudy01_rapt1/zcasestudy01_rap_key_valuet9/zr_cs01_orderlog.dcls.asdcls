@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_CS01_ORDERLOG'
+@MappingRole: true
+define role ZR_CS01_ORDERLOG {
+  grant select on ZR_CS01_ORDERLOG
+  where TRUE;
+}

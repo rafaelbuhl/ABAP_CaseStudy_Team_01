@@ -1,0 +1,95 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'LogID'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'Orderid'
+annotate view ZC_CS01_ORDERLOG with
+{
+  @UI.facet: [
+    {
+      label:           'Allgemeine Informationen',
+      id:              'idGeneralInfo',
+      purpose:         #STANDARD,
+      position:        10,
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'GeneralInfo'
+    },
+    {
+      label:           'Statusänderung',
+      id:              'idStatusInfo',
+      purpose:         #STANDARD,
+      position:        20,
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'StatusInfo'
+    },
+    {
+      label:           'Verwaltung',
+      id:              'idAdminInfo',
+      purpose:         #STANDARD,
+      position:        30,
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'AdminInfo'
+    }
+  ]
+
+  @EndUserText.label: 'Protokoll-ID'
+  @UI.fieldGroup: [ { qualifier: 'GeneralInfo', position: 10, label: 'LogID' } ]
+  @UI.lineItem: [ { position: 10, label: 'LogID' } ]
+  @UI.selectionField: [ { position: 10 } ]
+  LogID;
+
+  @EndUserText.label: 'Kundennummer'
+  @UI.fieldGroup: [ { qualifier: 'GeneralInfo', position: 20 } ]
+  @UI.lineItem: [ { position: 20 } ]
+  @UI.selectionField: [ { position: 20 } ]
+  Customerid;
+
+  @EndUserText.label: 'Bestellnummer'
+  @UI.fieldGroup: [ { qualifier: 'GeneralInfo', position: 30 } ]
+  @UI.lineItem: [ { position: 30 } ]
+  @UI.selectionField: [ { position: 30 } ]
+  Orderid;
+
+  @EndUserText.label: 'Alter Status'
+  @UI.fieldGroup: [ { qualifier: 'StatusInfo', position: 10, label: 'Alter Status' } ]
+  @UI.lineItem: [ { position: 40, label: 'Alter Status' } ]
+  @UI.selectionField: [ { position: 40 } ]
+  OldStatus;
+
+  @EndUserText.label: 'Neuer Status'
+  @UI.fieldGroup: [ { qualifier: 'StatusInfo', position: 20, label: 'Neuer Status' } ]
+  @UI.lineItem: [ { position: 50, label: 'Neuer Status' } ]
+  @UI.selectionField: [ { position: 50 } ]
+  NewStatus;
+
+  @EndUserText.label: 'Vorgang'
+  @UI.fieldGroup: [ { qualifier: 'StatusInfo', position: 30, label: 'Vorgang' } ]
+  @UI.lineItem: [ { position: 60, label: 'Vorgang' } ]
+  @UI.selectionField: [ { position: 60 } ]
+  Reason;
+
+  @UI.fieldGroup: [ { qualifier: 'AdminInfo', position: 10 } ]
+  @UI.lineItem: [ { position: 70 } ]
+  @UI.selectionField: [ { position: 70 } ]
+  CreatedBy;
+
+  @UI.fieldGroup: [ { qualifier: 'AdminInfo', position: 20 } ]
+  @UI.lineItem: [ { position: 80 } ]
+  @UI.selectionField: [ { position: 80 } ]
+  CreatedAt;
+
+  @UI.fieldGroup: [ { qualifier: 'AdminInfo', position: 30 } ]
+  @UI.lineItem: [ { position: 90 } ]
+  @UI.selectionField: [ { position: 90 } ]
+  LocalLastChangedBy;
+
+  @UI.fieldGroup: [ { qualifier: 'AdminInfo', position: 40 } ]
+  @UI.lineItem: [ { position: 100 } ]
+  @UI.selectionField: [ { position: 100 } ]
+  LocalLastChangedAt;
+
+  @UI.fieldGroup: [ { qualifier: 'AdminInfo', position: 50 } ]
+  @UI.lineItem: [ { position: 110 } ]
+  @UI.selectionField: [ { position: 110 } ]
+  LastChangedAt;
+}

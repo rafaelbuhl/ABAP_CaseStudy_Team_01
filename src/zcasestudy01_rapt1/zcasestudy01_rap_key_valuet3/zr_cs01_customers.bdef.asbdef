@@ -1,0 +1,109 @@
+managed implementation in class ZBP_R_CS01_CUSTOMERS unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_CS01_CUSTOMERS alias customer
+persistent table zcs01_customers
+extensible
+draft table zcs01_cstomers_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+late numbering
+{
+  field ( readonly )
+  Customerid,
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  create;
+  update;
+  delete;
+  action showStatistic;
+  static action CancelOrders parameter ZA_CS01_CANCEL_ORDERS;
+
+  determination setCity on modify { field Postcode; }
+  determination setDefaultCurrencyTarget on modify { create; }
+  determination setDefaultCurrency on modify { create; }
+
+  validation validateEmail on save { create; field Email; }
+
+  determine action checkEmail
+  {
+    validation validateEmail;
+  }
+
+  determination calculateTargetCurrency on modify
+  {
+    create;
+    field SalesVolume, Currency, CurrencyTarget, ChangeRateDate;
+  }
+
+  validation validateCurrency on save
+  {
+    create;
+    field SalesVolume, Currency, CurrencyTarget, ChangeRateDate;
+  }
+
+  validation validateDuplicate on save
+  {
+    create;
+    field Company, Postcode, Street;
+  }
+
+  side effects
+  {
+    field Postcode affects field City, field Country, messages;
+    field CurrencyTarget affects field SalesVolumeTarget, field ChangeRateDate, messages;
+    determine action checkEmail executed on field Email affects messages;
+  }
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare
+  {
+//    determination calculateTargetCurrency;
+    validation validateEmail;
+    validation validateCurrency;
+    validation validateDuplicate;
+  }
+
+  mapping for zcs01_customers corresponding extensible
+    {
+      Customerid         = CUSTOMERID;
+      Salutation         = SALUTATION;
+      LastName           = LAST_NAME;
+      FirstName          = FIRST_NAME;
+      Company            = COMPANY;
+      Street             = STREET;
+      City               = CITY;
+      Country            = COUNTRY;
+      Postcode           = POSTCODE;
+      AccLock            = ACC_LOCK;
+      LastDate           = LAST_DATE;
+      SalesVolume        = SALES_VOLUME;
+      SalesVolumeTarget  = SALES_VOLUME_TARGET;
+      ChangeRateDate     = CHANGE_RATE_DATE;
+      Fax                = FAX;
+      Phone              = PHONE;
+      Email              = EMAIL;
+      Url                = URL;
+      Currency           = CURRENCY;
+      CurrencyTarget     = CURRENCY_TARGET;
+      Language           = LANGUAGE;
+      Weblogin           = WEBLOGIN;
+      Webpw              = WEBPW;
+      Memo               = MEMO;
+      CreatedBy          = CREATED_BY;
+      CreatedAt          = CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+
+}

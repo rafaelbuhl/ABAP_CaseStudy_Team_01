@@ -1,0 +1,116 @@
+managed implementation in class ZBP_R_CS01_ARTICLE unique;
+strict ( 2 );
+with draft;
+extensible;
+
+define behavior for ZR_CS01_ARTICLE alias Article
+persistent table zcs01_article
+extensible
+draft table zcs01_article_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  field ( mandatory : create )
+  Itemid;
+
+  field ( readonly )
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  field ( readonly : update )
+  Itemid;
+
+  create;
+  update;
+  delete;
+
+  association _Texts { create; with draft; }
+
+  // Artikelbezeichnung nach Änderungen der Artikeltexte aktualisieren.
+  side effects
+  {
+    entity _Texts affects $self;
+  }
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zcs01_article corresponding extensible
+    {
+      Itemid             = ITEMID;
+      Brand              = BRAND;
+      Model              = MODEL;
+      Price              = PRICE;
+      Currency           = CURRENCY;
+      Unit               = UNIT;
+      Active             = ACTIVE;
+      CreatedBy          = CREATED_BY;
+      CreatedAt          = CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+      ImageData          = IMAGE_DATA;
+      MimeType           = MIME_TYPE;
+      FileName           = FILE_NAME;
+    }
+}
+
+define behavior for ZR_CS01_ARTICLET alias ArticleText
+persistent table zcs01_articlet
+draft table zcs01_articlet_d
+lock dependent by _Article
+authorization dependent by _Article
+etag master LocalLastChangedAt
+{
+  field ( readonly )
+  Itemid,
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  // Benutzer pflegen nur die vollständige Artikelbezeichnung.
+  field ( mandatory : create )
+  Language,
+  DescriptionLong;
+
+  // Kurzbezeichnung wird automatisch erzeugt.
+  field ( readonly )
+  Description;
+
+  field ( readonly : update )
+  Language;
+
+  // Kurzbezeichnung aus der vollständigen Bezeichnung ableiten.
+  determination deriveShortDescription on modify
+  {
+    create;
+    field DescriptionLong;
+  }
+
+  update;
+  delete;
+
+  association _Article { with draft; }
+
+  mapping for zcs01_articlet
+    {
+      Itemid             = ITEMID;
+      Language           = LANGUAGE;
+      Description        = DESCRIPTION;
+      DescriptionLong    = DESCRIPTION_LONG;
+      CreatedBy          = CREATED_BY;
+      CreatedAt          = CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+}

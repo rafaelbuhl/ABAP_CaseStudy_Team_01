@@ -1,0 +1,12 @@
+@EndUserText: {
+  label: 'Service-Definition für ZC_CS01CUSTOMERS_T200'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_CS01CUSTOMERS_T200'
+  }
+}
+define service ZUI_ZCS01CUSTOMERS_T200_O4 provider contracts odata_v4_ui {
+  expose ZC_CS01CUSTOMERS_T200;
+  expose ZC_CS01CUST_ORDERS_T200;
+}

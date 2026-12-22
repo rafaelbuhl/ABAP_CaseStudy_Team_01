@@ -1,0 +1,128 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: {
+  typeName: 'Artikel',
+  typeNamePlural: 'Artikel',
+  imageUrl: 'ImageData',
+  title: {
+    type: #STANDARD,
+    value: 'Itemid'
+  },
+  description: {
+    type: #STANDARD,
+    value: 'Description'
+  }
+}
+
+annotate view ZC_CS01_ARTICLE with
+{
+  @UI.facet: [
+  {
+    id: 'GeneralInfo',
+    label: 'Allgemeine Informationen',
+    type: #FIELDGROUP_REFERENCE,
+    targetQualifier: 'General',
+    position: 10
+  },
+  {
+    id: 'PriceInfo',
+    label: 'Preis und Mengeneinheit',
+    type: #FIELDGROUP_REFERENCE,
+    targetQualifier: 'Price',
+    position: 20
+  },
+
+  // Eigener Bereich für das Produktbild in der Detailansicht.
+  {
+  id: 'ProductImage',
+  label: 'Produktbild',
+  type: #FIELDGROUP_REFERENCE,
+  targetQualifier: 'Image',
+  position: 25
+  },
+  {
+    id: 'ArticleTexts',
+    label: 'Artikeltexte',
+    type: #LINEITEM_REFERENCE,
+    targetElement: '_Texts',
+    position: 30
+  },
+  {
+    id: 'AdminInfo',
+    label: 'Verwaltung',
+    type: #FIELDGROUP_REFERENCE,
+    targetQualifier: 'Admin',
+    position: 40
+  }
+  ]
+  @EndUserText.label: 'Artikelnummer'
+  @UI.textArrangement: #TEXT_SEPARATE
+  @UI.lineItem: [{ position: 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'General', position: 10 }]
+  Itemid;
+
+  @EndUserText.label: 'Artikelbezeichnung'
+  @UI.lineItem: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'General', position: 20 }]
+  Description;
+
+  @EndUserText.label: 'Marke'
+  @UI.lineItem: [{ position: 30 }]
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'General', position: 30 }]
+  Brand;
+
+  @EndUserText.label: 'Modell'
+  @UI.lineItem: [{ position: 40 }]
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'General', position: 40 }]
+  Model;
+
+  @EndUserText.label: 'Aktiv'
+  @UI.lineItem: [{ position: 70 }]
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'General', position: 50 }]
+  Active;
+
+  // Bild in der Artikelliste und im Detailbereich anzeigen.
+  @UI.lineItem: [{ position: 5, label: 'Produktbild' }]
+  @UI.fieldGroup: [{ qualifier: 'Image', position: 10,
+                     label: 'Produktbild' }]
+  ImagePreview;
+
+  // Bilddatei zum Hochladen und Ändern bereitstellen.
+  @UI.fieldGroup: [{ qualifier: 'Image', position: 20,
+                     label: 'Bild bearbeiten' }]
+  ImageData;
+
+  // Technische Bildinformationen in der Oberfläche ausblenden.
+  @UI.hidden: true
+  MimeType;
+
+  @UI.hidden: true
+  FileName;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'Price', position: 10 }]
+  Price;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'Price', position: 20 }]
+  Unit;
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 10 }]
+  CreatedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 20 }]
+  CreatedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 30 }]
+  LocalLastChangedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 40 }]
+  LocalLastChangedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 50 }]
+  LastChangedAt;
+}

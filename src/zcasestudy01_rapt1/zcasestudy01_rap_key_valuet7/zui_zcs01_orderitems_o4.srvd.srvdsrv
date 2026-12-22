@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service-Definition für ZC_CS01_ORDERITEMS'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_CS01_ORDERITEMS'
+  }
+}
+define service ZUI_ZCS01_ORDERITEMS_O4 provider contracts odata_v4_ui {
+  expose ZC_CS01_ORDERITEMS as orderitems;
+}

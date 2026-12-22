@@ -1,0 +1,53 @@
+managed implementation in class ZBP_R_CS01_ORDERLOG unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_CS01_ORDERLOG alias orderlog
+persistent table ZCS01_ORDERLOG
+extensible
+draft table ZCS01_ORDERLOG_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly )
+   LogID,
+   CreatedBy,
+   CreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( numbering : managed )
+   LogID;
+
+  create;
+  update;
+  delete;
+
+  validation validateStatus on save { create; update; field OldStatus, NewStatus; }   // NEU
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation validateStatus;   // NEU (nötig wegen Draft, sonst meckert Fiori erst beim Aktivieren)
+  }
+
+  mapping for ZCS01_ORDERLOG corresponding extensible
+  {
+    LogID = LOG_ID;
+    Customerid = CUSTOMERID;
+    Orderid = ORDERID;
+    OldStatus = OLD_STATUS;
+    NewStatus = NEW_STATUS;
+    Reason = REASON;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+}

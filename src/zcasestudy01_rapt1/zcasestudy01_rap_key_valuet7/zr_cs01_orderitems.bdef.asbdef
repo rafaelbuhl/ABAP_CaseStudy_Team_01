@@ -1,0 +1,73 @@
+managed implementation in class ZBP_R_CS01_ORDERITEMS unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_CS01_ORDERITEMS alias orderitems
+persistent table zcs01_orderitems
+extensible
+draft table zcs01_ordrtems_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+late numbering
+{
+  field ( mandatory : create )
+  Customerid,
+  Orderid;
+
+  field ( readonly )
+  ItemTotal,
+  Orderitem,
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  field ( readonly : update )
+  Customerid,
+  Orderid;
+
+
+  create;
+  update;
+  delete;
+
+  determination setDefaultUnits on modify { create; }
+  determination calculateTotal on modify { create; field Quantity, Price; }
+
+  side effects
+  {
+    field Quantity affects field ItemTotal;
+    field Price affects field ItemTotal;
+
+    // Gesamtpreis nach der Artikelauswahl aktualisieren.
+    field Itemid affects field ItemTotal;
+  }
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zcs01_orderitems corresponding extensible
+    {
+      Customerid         = CUSTOMERID;
+      Orderid            = ORDERID;
+      Orderitem          = ORDERITEM;
+      Itemid             = ITEMID;
+      Itemdescription    = ITEMDESCRIPTION;
+      Quantity           = QUANTITY;
+      Unit               = UNIT;
+      Price              = PRICE;
+      ItemTotal          = ITEM_TOTAL;
+      Currency           = CURRENCY;
+      Info               = INFO;
+      CreatedBy          = CREATED_BY;
+      CreatedAt          = CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+
+}

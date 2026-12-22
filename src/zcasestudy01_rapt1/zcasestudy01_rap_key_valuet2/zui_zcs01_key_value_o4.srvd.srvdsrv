@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service-Definition für ZC_CS01_KEY_VALUE'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_CS01_KEY_VALUE'
+  }
+}
+define service ZUI_ZCS01_KEY_VALUE_O4 provider contracts odata_v4_ui {
+  expose ZC_CS01_KEY_VALUE as key_value;
+}

@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service-Definition für ZC_CS01_ORDERLOG'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_CS01_ORDERLOG'
+  }
+}
+define service ZUI_ZCS01_ORDERLOG_O4 provider contracts odata_v4_ui {
+  expose ZC_CS01_ORDERLOG as orderlog;
+}

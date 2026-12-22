@@ -1,0 +1,51 @@
+managed implementation in class ZBP_R_CS01_LOG unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_CS01_LOG alias log
+persistent table ZCS01_LOG
+extensible
+draft table ZCS01_LOG_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly )
+   LogID,
+   CreatedBy,
+   CreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( numbering : managed )
+   LogID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZCS01_LOG corresponding extensible
+  {
+    LogID = LOG_ID;
+    Customerid = CUSTOMERID;
+    Company = COMPANY;
+    RowNumber = ROW_NUMBER;
+    FieldName = FIELD_NAME;
+    FieldValue = FIELD_VALUE;
+    MessageText = MESSAGE_TEXT;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}

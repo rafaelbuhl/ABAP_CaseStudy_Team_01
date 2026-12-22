@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_CS01_POSTCODES'
+@MappingRole: true
+define role ZR_CS01_POSTCODES {
+  grant select on ZR_CS01_POSTCODES
+  where TRUE;
+}

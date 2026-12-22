@@ -1,0 +1,67 @@
+managed implementation in class ZBP_R_CS01_CUSTORDERS unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_CS01_CUSTORDERS alias custorders
+
+persistent table zcs01_custorders
+extensible
+draft table zcs01_cstrders_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+late numbering
+
+{
+
+  field ( mandatory : create )
+  Customerid;
+
+  field ( readonly )
+  Orderid,
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  field ( readonly : update )
+  Customerid;
+
+  determination logStatusChange on save { field Status; }
+  determination calculateNetTotal on modify { create; field OrderTotal, Discount; }
+  determination updateCustomerSales on save { create; update; field NetTotal; }
+  determination setDefaultStatus on modify { create; }
+  determination setDefaultOrderDate on modify { create; }
+  determination setDefaultCurrency on modify { create; }
+  validation validateStatusTransition on save { create; update; field Status; }
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zcs01_custorders corresponding extensible
+    {
+      Customerid         = CUSTOMERID;
+      Orderid            = ORDERID;
+      OrderDate          = ORDER_DATE;
+      OrderTotal         = ORDER_TOTAL;
+      NetTotal = net_total;
+      Discount           = DISCOUNT;
+      Info               = INFO;
+      Status             = STATUS;
+      Currency           = CURRENCY;
+      CreatedBy          = CREATED_BY;
+      CreatedAt          = CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+
+}

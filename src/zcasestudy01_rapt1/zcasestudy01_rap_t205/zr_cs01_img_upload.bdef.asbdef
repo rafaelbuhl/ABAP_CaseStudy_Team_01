@@ -1,0 +1,48 @@
+managed implementation in class ZBP_R_CS01_IMG_UPLOAD unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_CS01_IMG_UPLOAD alias ImageUpload
+persistent table ZCS01_IMG_UPLOAD
+extensible
+draft table ZCS01_IMG_UPLD_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly )
+   UploadID,
+   CreatedBy,
+   CreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( numbering : managed )
+   UploadID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZCS01_IMG_UPLOAD corresponding extensible
+  {
+    UploadID = UPLOAD_ID;
+    ZipData = ZIP_DATA;
+    MimeType = MIME_TYPE;
+    FileName = FILE_NAME;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}

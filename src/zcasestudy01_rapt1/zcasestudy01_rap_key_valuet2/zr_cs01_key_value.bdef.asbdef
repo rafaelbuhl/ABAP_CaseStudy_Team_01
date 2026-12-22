@@ -1,0 +1,50 @@
+managed implementation in class ZBP_R_CS01_KEY_VALUE unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_CS01_KEY_VALUE alias key_value
+persistent table ZCS01_KEY_VALUE
+extensible
+draft table ZCS01_KEY_VLUE_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Datakey;
+
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( readonly : update )
+   Datakey;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZCS01_KEY_VALUE corresponding extensible
+  {
+    Datakey = DATAKEY;
+    Value = VALUE;
+    Active = ACTIVE;
+    Description = DESCRIPTION;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}

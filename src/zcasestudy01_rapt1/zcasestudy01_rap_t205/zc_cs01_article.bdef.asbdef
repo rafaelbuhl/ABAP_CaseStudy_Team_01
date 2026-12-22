@@ -1,0 +1,33 @@
+projection implementation in class ZBP_C_CS01_ARTICLE unique;
+strict ( 2 );
+extensible;
+use draft;
+use side effects;
+
+define behavior for ZC_CS01_ARTICLE alias Article
+extensible
+use etag
+{
+  // Bildvorschau von der transaktionalen Verarbeitung ausschliessen.
+  field ( suppress ) ImagePreview;
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _Texts { create; with draft; }
+}
+
+define behavior for ZC_CS01_ARTICLET alias ArticleText
+use etag
+{
+  use update;
+  use delete;
+
+  use association _Article { with draft; }
+}

@@ -1,0 +1,46 @@
+managed implementation in class ZBP_R_CS01_CASESTUDY unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_CS01_CASESTUDY alias casestudy
+persistent table ZCS01_CASESTUDY
+extensible
+draft table ZCS01_CSESTUDY_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly )
+   UUID,
+   LocalCreatedBy,
+   LocalCreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( numbering : managed )
+   UUID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZCS01_CASESTUDY corresponding extensible
+  {
+    UUID = UUID;
+    Import = IMPORT;
+    LocalCreatedBy = LOCAL_CREATED_BY;
+    LocalCreatedAt = LOCAL_CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}

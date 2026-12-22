@@ -1,0 +1,78 @@
+@Metadata.layer: #CORE
+annotate entity ZC_CS01_CUSTORDERS
+  with
+{
+  @UI.facet: [
+    {
+      id:              'idGeneralInfo',
+      purpose:         #STANDARD,
+      type:            #FIELDGROUP_REFERENCE,
+      label:           'Allgemeine Informationen',
+      targetQualifier: 'GeneralInfo',
+      position:        10
+    },
+    {
+      id:              'idAmountInfo',
+      purpose:         #STANDARD,
+      type:            #FIELDGROUP_REFERENCE,
+      label:           'Beträge & Rabatt',
+      targetQualifier: 'AmountInfo',
+      position:        20
+    },
+    {
+      id:              'idAdminInfo',
+      purpose:         #STANDARD,
+      type:            #FIELDGROUP_REFERENCE,
+      label:           'Verwaltung',
+      targetQualifier: 'AdminInfo',
+      position:        30
+    }
+  ]
+
+  @UI.lineItem:       [ { position: 10 } ]
+  @UI.selectionField: [ { position: 10 } ]
+  @UI.fieldGroup:     [ { qualifier: 'GeneralInfo', position: 10 } ]
+  Customerid;
+
+  @UI.lineItem:       [ { position: 20 } ]
+  @UI.selectionField: [ { position: 20 } ]
+  @UI.fieldGroup:     [ { qualifier: 'GeneralInfo', position: 20 } ]
+  Orderid;
+
+  @UI.lineItem:       [ { position: 30 } ]
+  @UI.selectionField: [ { position: 30 } ]
+  @UI.fieldGroup:     [ { qualifier: 'GeneralInfo', position: 30 } ]
+  OrderDate;
+
+  @UI.lineItem:       [ { position: 40 } ]
+  @UI.selectionField: [ { position: 40 } ]
+  @UI.fieldGroup:     [ { qualifier: 'GeneralInfo', position: 40 } ]
+  Status;
+
+  @UI.lineItem:       [ { position: 50 } ]
+  @UI.fieldGroup:     [ { qualifier: 'GeneralInfo', position: 50 } ]
+  Info;
+
+  @UI.lineItem:       [ { position: 60 } ]
+  @UI.fieldGroup:     [ { qualifier: 'AmountInfo', position: 10 } ]
+  OrderTotal;
+
+  @UI.lineItem:       [ { position: 70, label: 'Rabatt in %' } ]
+  @UI.fieldGroup:     [ { qualifier: 'AmountInfo', position: 30, label: 'Rabatt in %' } ]
+  Discount;
+
+  @UI.fieldGroup:     [ { qualifier: 'AdminInfo', position: 10 } ]
+  CreatedBy;
+
+  @UI.fieldGroup:     [ { qualifier: 'AdminInfo', position: 20 } ]
+  CreatedAt;
+
+  @UI.fieldGroup:     [ { qualifier: 'AdminInfo', position: 30 } ]
+  LocalLastChangedBy;
+
+  @UI.fieldGroup:     [ { qualifier: 'AdminInfo', position: 40 } ]
+  LocalLastChangedAt;
+
+  @UI.fieldGroup:     [ { qualifier: 'AdminInfo', position: 50 } ]
+  LastChangedAt;
+}

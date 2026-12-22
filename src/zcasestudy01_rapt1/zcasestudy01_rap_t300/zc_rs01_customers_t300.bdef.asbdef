@@ -1,0 +1,47 @@
+projection;
+strict ( 2 );
+use draft;
+extensible;
+use side effects;
+define behavior for ZC_RS01_CUSTOMERS_T300 alias Customer
+extensible
+use etag
+{
+  field ( readonly )
+    SalesVolume,
+    SalesVolumeTarget;
+
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use action checkEmail;
+  use action showStatistic;
+  use action CancelOrders;
+
+  use association _Orders { create; with draft; }
+}
+
+define behavior for ZC_CS01_CUSTORDERS_T300 alias Order
+{
+  use update;
+  use delete;
+
+  use association _Customer { with draft; }
+  use association _OrderItems { create; with draft; }
+}
+
+define behavior for ZC_CS01_ORDERITEMS_T300 alias OrderItem
+{
+  use update;
+  use delete;
+
+  use association _Order { with draft; }
+  use association _Customer { with draft; }
+}

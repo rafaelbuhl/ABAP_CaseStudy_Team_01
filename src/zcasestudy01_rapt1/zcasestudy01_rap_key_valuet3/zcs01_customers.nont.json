@@ -1,0 +1,11 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "name": "ZCS01_CUSTOMERS",
+  "sapObjectType": "ZCS01_CUSTOMERS",
+  "rootNode": true
+}

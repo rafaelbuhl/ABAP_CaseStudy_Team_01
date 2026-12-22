@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_CS01_ORDERLOG'
+@MappingRole: true
+define role ZC_CS01_ORDERLOG {
+  grant select on ZC_CS01_ORDERLOG
+  where INHERITING CONDITIONS FROM ENTITY ZR_CS01_ORDERLOG REPLACING { ROOT WITH _BaseEntity };
+}

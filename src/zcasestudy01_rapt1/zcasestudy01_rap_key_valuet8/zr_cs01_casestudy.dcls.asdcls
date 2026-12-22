@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_CS01_CASESTUDY'
+@MappingRole: true
+define role ZR_CS01_CASESTUDY {
+  grant select on ZR_CS01_CASESTUDY
+  where TRUE;
+}

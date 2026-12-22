@@ -1,0 +1,185 @@
+managed implementation in class zbp_rs01_customers_t300 unique;
+strict ( 2 );
+extensible;
+with draft;
+
+define behavior for ZRS01_CUSTOMERS_T300 alias Customer
+persistent table zcs01_customers
+extensible
+draft table zcs01_custt300_d
+etag master LocalLastChangedAt
+lock master
+total etag LastChangedAt
+authorization master ( global )
+late numbering
+{
+  field ( readonly ) Customerid,
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  create ( authorization : global );
+  update;
+  delete;
+  action showStatistic;
+  static action CancelOrders parameter ZA_CS01_CANCEL_ORDERS_T300;
+
+  determination setCity on modify { field Postcode; }
+  determination setDefaultCurrencyTarget on modify { create; }
+  determination setDefaultCurrency on modify { create; }
+
+  validation validateEmail on save { create; field Email; }
+
+  determine action checkEmail
+  {
+    validation validateEmail;
+  }
+
+  determination calculateTargetCurrency on save
+  {
+    create;
+    field SalesVolume, Currency, CurrencyTarget, ChangeRateDate;
+  }
+
+  validation validateCurrency on save
+  {
+    create;
+    field SalesVolume, Currency, CurrencyTarget, ChangeRateDate;
+  }
+
+  validation validateDuplicate on save
+  {
+    create;
+    field Company, Postcode, Street;
+  }
+
+  side effects
+  {
+    field Postcode affects field City, field Country, messages;
+    determine action checkEmail executed on field Email
+    affects messages;
+  }
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    determination calculateTargetCurrency;
+    validation validateEmail;
+    validation validateCurrency;
+    validation validateDuplicate;
+  }
+
+  association _Orders { create; with draft; }
+
+  mapping for zcs01_customers corresponding extensible
+    {
+      Customerid         = customerid;
+      Salutation         = salutation;
+      LastName           = last_name;
+      FirstName          = first_name;
+      Company            = company;
+      Street             = street;
+      City               = city;
+      Country            = country;
+      Postcode           = postcode;
+      AccLock            = acc_lock;
+      LastDate           = last_date;
+      SalesVolume        = sales_volume;
+      SalesVolumeTarget  = sales_volume_target;
+      ChangeRateDate     = change_rate_date;
+      Fax                = fax;
+      Phone              = phone;
+      Email              = email;
+      Url                = url;
+      Currency           = currency;
+      CurrencyTarget     = currency_target;
+      Language           = language;
+      Memo               = memo;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}
+
+define behavior for ZCS01_CUSTORDERS_T300 alias Order
+persistent table zcs01_custorders
+draft table zcs01_ordt300_d
+lock dependent by _Customer
+authorization dependent by _Customer
+etag master LocalLastChangedAt
+late numbering
+{
+  update;
+  delete;
+
+  field ( readonly ) Customerid, Orderid;
+
+  association _Customer { with draft; }
+  association _OrderItems { create; with draft; }
+
+  mapping for zcs01_custorders
+    {
+      Customerid         = customerid;
+      Orderid            = orderid;
+      OrderDate          = order_date;
+      OrderTotal         = order_total;
+      Discount           = discount;
+      Info               = info;
+      Status             = status;
+      Currency           = currency;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}
+
+define behavior for ZCS01_ORDERITEMS_T300 alias OrderItem
+persistent table zcs01_orderitems
+draft table zcs01_itemt300_d
+lock dependent by _Customer
+authorization dependent by _Customer
+etag master LocalLastChangedAt
+late numbering
+{
+  update;
+  delete;
+
+  field ( readonly ) Customerid, Orderid, Orderitem;
+
+  association _Order { with draft; }
+  association _Customer { with draft; }
+  // Produktbild nach der Artikelauswahl aktualisieren.
+  side effects
+  {
+    field Itemid affects $self;
+  }
+
+  mapping for zcs01_orderitems
+    {
+      Customerid         = customerid;
+      Orderid            = orderid;
+      Orderitem          = orderitem;
+      Itemid             = itemid;
+      Itemdescription    = itemdescription;
+      Quantity           = quantity;
+      Unit               = unit;
+      Price              = price;
+      ItemTotal          = item_total;
+      Currency           = currency;
+      Info               = info;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}

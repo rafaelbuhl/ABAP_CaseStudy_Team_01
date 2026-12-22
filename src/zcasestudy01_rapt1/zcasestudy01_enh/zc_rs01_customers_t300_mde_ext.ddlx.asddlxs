@@ -1,0 +1,20 @@
+@Metadata.layer: #CUSTOMER
+
+annotate entity ZC_RS01_CUSTOMERS_T300 with
+{
+    // VIP-Feld auf der Detailseite anzeigen.
+    @UI.fieldGroup: [{
+        qualifier: 'GeneralFG',
+        position: 80,
+        label: 'VIP-Kunde'
+    }]
+
+    // VIP-Feld in der Kundenliste anzeigen.
+    @UI.lineItem: [{
+        position: 105,
+        label: 'VIP-Kunde'
+    }]
+
+    @UI.selectionField: [{ position: 105 }]
+    ZZVIP;
+}

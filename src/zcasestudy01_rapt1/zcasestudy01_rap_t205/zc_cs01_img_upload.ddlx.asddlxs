@@ -1,0 +1,55 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: {
+  typeName: 'Importdatei',
+  typeNamePlural: 'Importdateien',
+  title: {
+    type: #STANDARD,
+    value: 'FileName'
+  }
+}
+
+annotate view ZC_CS01_IMG_UPLOAD with
+{
+  // Eigenen Bereich fuer den ZIP-Upload bereitstellen.
+  @UI.facet: [{
+    id: 'ZipImport',
+    label: 'ZIP-Datei hochladen',
+    type: #IDENTIFICATION_REFERENCE,
+    position: 10
+  }]
+  @UI.hidden: true
+  UploadID;
+
+  // ZIP-Datei zum Hochladen und Herunterladen anzeigen.
+  @EndUserText.label: 'ZIP-Datei'
+  @UI.identification: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10 }]
+  ZipData;
+
+  // Technische Dateiinformationen ausblenden.
+  @UI.hidden: true
+  MimeType;
+
+  @UI.hidden: true
+  FileName;
+
+  // Ersteller und Erstellungszeitpunkt anzeigen.
+  @EndUserText.label: 'Angelegt von'
+  @UI.lineItem: [{ position: 20 }]
+  CreatedBy;
+
+  @EndUserText.label: 'Angelegt am'
+  @UI.lineItem: [{ position: 30 }]
+  CreatedAt;
+
+  // Weitere technische Verwaltungsfelder ausblenden.
+  @UI.hidden: true
+  LocalLastChangedBy;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+
+  @UI.hidden: true
+  LastChangedAt;
+}
